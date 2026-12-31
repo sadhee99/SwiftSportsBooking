@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book a 1-to-1 Cricket Session | Chennai Super Kings Academy Qatar</title>
+<meta name="description" content="Book a 1-to-1 cricket coaching session with Chennai Super Kings Academy Qatar. Choose your time and coach online.">
+<meta name="theme-color" content="#0b2a5b">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<style>
+  :root {
+    --navy:#0b2a5b; --navy2:#16407f; --yellow:#fdb913; --yellow-soft:#fff6d6; --yellow-ink:#7a5600;
+    --ink:#152033; --mut:#5d6a80; --line:#e2e8f2; --bg:#f3f6fb; --card:#fff;
+    --free:#dcfce7; --freeb:#22c55e; --freei:#14532d; --busy:#e9edf3; --busyb:#d3dae6; --busyi:#6b7686;
+    --warn:#fff3e6; --warnb:#fdba74; --warni:#9a3412; --err:#fef2f2; --errb:#fca5a5; --erri:#991b1b;
+    --r:14px; --shadow:0 1px 2px rgba(11,42,91,.06), 0 6px 20px rgba(11,42,91,.07);
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); }
+  body.lock { overflow:hidden; }
+  button { font:inherit; cursor:pointer; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid #8ab4ff; outline-offset:2px; }
+  a { color:var(--navy2); }
+
+  /* header */
+  .top { background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%); color:#fff; border-bottom:4px solid var(--yellow); }
+  .top-in { max-width:760px; margin:0 auto; padding:18px 16px 16px; display:flex; align-items:center; gap:14px; }
+  .badge { flex:none; width:46px; height:46px; border-radius:12px; background:var(--yellow); color:var(--navy); font-weight:800; font-size:17px; display:grid; place-items:center; letter-spacing:-.5px; }
+  .brand { flex:1; min-width:0; }
+  .brand small { display:block; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:#ffe08a; font-weight:600; }
+  .brand h1 { margin:2px 0 0; font-size:21px; line-height:1.15; font-weight:750; }
+  .linkbtn { background:transparent; border:1px solid rgba(255,255,255,.45); color:#fff; border-radius:999px; padding:8px 14px; font-size:14px; white-space:nowrap; }
+  .linkbtn:hover { background:rgba(255,255,255,.12); }
+
+  .wrap { max-width:760px; margin:0 auto; padding:14px 14px 40px; }
+
+  /* price strip */
+  .prices { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:2px 0 8px; }
+  .price { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 8px; text-align:center; box-shadow:var(--shadow); }
+  .price b { display:block; font-size:18px; color:var(--navy); }
+  .price span { font-size:12px; color:var(--mut); }
+  .notice { background:var(--yellow-soft); border:1px solid #f6d77a; color:var(--yellow-ink); border-radius:12px; padding:9px 12px; font-size:13.5px; margin-bottom:12px; }
+
+  /* stepper */
+  .stepper { display:flex; align-items:center; gap:6px; margin:6px 2px 12px; font-size:12.5px; color:var(--mut); }
+  .stp { display:flex; align-items:center; gap:6px; }
+  .dot { width:22px; height:22px; border-radius:50%; background:#dbe2ee; color:#51607a; display:grid; place-items:center; font-size:12px; font-weight:700; }
+  .stp.on .dot { background:var(--navy); color:#fff; }
+  .stp.done .dot { background:var(--freeb); color:#fff; }
+  .stp.on { color:var(--ink); font-weight:650; }
+  .bar { flex:1; height:2px; background:#dbe2ee; min-width:10px; }
+
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:16px; margin-bottom:12px; box-shadow:var(--shadow); }
+  h2 { margin:0 0 10px; font-size:18px; }
+  h3 { margin:0 0 6px; font-size:16px; }
+  .small { font-size:13px; color:var(--mut); }
+  .lbl { display:block; font-size:13px; font-weight:600; color:var(--mut); margin:14px 0 6px; }
+
+  /* location tabs + dates */
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; }
+  .tab { border:1.5px solid var(--line); background:#fff; color:var(--ink); border-radius:999px; padding:9px 14px; font-size:14.5px; }
+  .tab[aria-pressed="true"] { background:var(--navy); border-color:var(--navy); color:#fff; font-weight:650; }
+  .dates { display:flex; gap:8px; overflow-x:auto; padding:2px 2px 8px; scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch; }
+  .dt { flex:none; width:58px; padding:8px 0; border:1.5px solid var(--line); background:#fff; border-radius:12px; text-align:center; scroll-snap-align:start; }
+  .dt span { display:block; font-size:11.5px; color:var(--mut); text-transform:uppercase; letter-spacing:.04em; }
+  .dt b { display:block; font-size:19px; line-height:1.2; }
+  .dt[aria-pressed="true"] { background:var(--yellow); border-color:var(--yellow); }
+  .dt[aria-pressed="true"] span { color:var(--navy); }
+  .dt.today::after { content:"Today"; display:block; font-size:10px; color:var(--mut); }
+  .dt[aria-pressed="true"].today::after { color:var(--navy); }
+
+  /* day view (like a Teams calendar) */
+  .cal { display:flex; gap:6px; margin-top:6px; }
+  .axis { width:46px; position:relative; margin-top:30px; flex:none; }
+  .tick { position:absolute; right:3px; font-size:11px; color:var(--mut); transform:translateY(-50%); white-space:nowrap; }
+  .col { flex:1; min-width:0; }
+  .colh { height:30px; line-height:30px; text-align:center; font-weight:700; font-size:13.5px; color:var(--navy); }
+  .lane { position:relative; border-radius:10px; background-color:#fbfcfe; border:1px solid var(--line); background-image:linear-gradient(to bottom,var(--line) 1px,transparent 1px); }
+  .blk { position:absolute; left:3px; right:3px; border-radius:9px; font-size:12px; line-height:1.25; padding:5px 7px; overflow:hidden; border:1.5px solid; text-align:left; display:block; font-family:inherit; }
+  .blk b { display:block; font-size:12.5px; }
+  .blk.free { background:var(--free); border-color:var(--freeb); color:var(--freei); cursor:pointer; transition:transform .08s, box-shadow .08s; }
+  .blk.free:hover { box-shadow:0 2px 10px rgba(34,197,94,.35); transform:translateY(-1px); }
+  .blk.busy { background:var(--busy); border-color:var(--busyb); color:var(--busyi); }
+  .blk.nocoach { background:var(--warn); border-color:var(--warnb); color:var(--warni); }
+  .blk.na { background:repeating-linear-gradient(45deg,#fff,#fff 6px,#f5f7fb 6px,#f5f7fb 12px); border:1.5px dashed var(--busyb); color:#98a3b5; }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12.5px; color:var(--mut); margin-top:12px; }
+  .legend i { display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:5px; vertical-align:-1px; border:1.5px solid; }
+  .empty { text-align:center; padding:30px 10px; color:var(--mut); }
+  .empty b { display:block; color:var(--ink); font-size:16px; margin-bottom:4px; }
+
+  /* skeleton */
+  .sk { height:210px; border-radius:12px; background:linear-gradient(90deg,#eef2f8 25%,#f8fafd 50%,#eef2f8 75%); background-size:200% 100%; animation:sh 1.2s infinite; }
+  @keyframes sh { to { background-position:-200% 0; } }
+
+  /* bottom sheet */
+  .backdrop { position:fixed; inset:0; background:rgba(11,22,45,.5); z-index:30; opacity:0; pointer-events:none; transition:opacity .2s; }
+  .backdrop.show { opacity:1; pointer-events:auto; }
+  .sheet { position:fixed; left:0; right:0; bottom:0; z-index:31; background:#fff; border-radius:20px 20px 0 0; padding:18px 16px calc(18px + env(safe-area-inset-bottom)); max-width:560px; margin:0 auto; transform:translateY(105%); visibility:hidden; transition:transform .25s ease, visibility 0s .25s; box-shadow:0 -10px 40px rgba(0,0,0,.2); max-height:88vh; overflow:auto; }
+  .sheet.show { transform:none; visibility:visible; transition:transform .25s ease, visibility 0s; }
+  .sheet .grab { width:42px; height:4px; background:#d5dbe7; border-radius:4px; margin:-6px auto 12px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { border:1.5px solid var(--line); background:#fff; border-radius:10px; padding:9px 13px; font-size:15px; min-height:44px; color:var(--ink); }
+  .chip[aria-pressed="true"] { background:var(--navy); color:#fff; border-color:var(--navy); font-weight:650; }
+  .chip small { display:block; font-size:12px; opacity:.8; }
+  .total { display:flex; justify-content:space-between; align-items:center; margin-top:16px; padding:12px 14px; background:var(--yellow-soft); border-radius:12px; font-size:15px; }
+  .total b { font-size:20px; color:var(--navy); }
+
+  /* buttons + forms */
+  .btn { border:1.5px solid var(--line); background:#fff; color:var(--ink); border-radius:12px; padding:12px 18px; font-size:16px; min-height:46px; }
+  .btn.primary { background:var(--navy); border-color:var(--navy); color:#fff; font-weight:650; }
+  .btn.primary:hover { background:var(--navy2); }
+  .btn.yellow { background:var(--yellow); border-color:var(--yellow); color:var(--navy); font-weight:700; }
+  .btn.danger { background:#b91c1c; border-color:#b91c1c; color:#fff; font-weight:650; }
+  .btn:disabled { opacity:.55; cursor:not-allowed; }
+  .row { display:flex; gap:10px; margin-top:16px; }
+  .row .btn { flex:1; }
+  .field input { width:100%; padding:12px; font-size:16px; border:1.5px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); }
+  .field input.bad { border-color:#ef4444; background:#fff8f8; }
+  .ferr { color:var(--erri); font-size:13px; margin-top:4px; min-height:0; }
+  .check { display:flex; gap:10px; align-items:flex-start; margin-top:16px; font-size:14.5px; }
+  .check input { width:22px; height:22px; margin-top:1px; flex:none; accent-color:var(--navy); }
+  .alert { background:var(--err); border:1px solid var(--errb); color:var(--erri); border-radius:10px; padding:11px 13px; font-size:14.5px; margin:10px 0; }
+  .warnbox { background:var(--warn); border:1px solid var(--warnb); color:var(--warni); border-radius:10px; padding:11px 13px; font-size:14.5px; margin:10px 0; }
+
+  .sum { border:1px solid var(--line); border-radius:12px; background:#f8faff; padding:12px 14px; margin-bottom:6px; }
+  .sum div { display:flex; justify-content:space-between; gap:12px; padding:3px 0; font-size:15px; }
+  .sum span { color:var(--mut); }
+  .sum b { text-align:right; }
+
+  .coach { display:flex; align-items:center; gap:14px; width:100%; text-align:left; background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:14px; margin-top:10px; min-height:64px; }
+  .coach:hover { border-color:var(--navy2); box-shadow:var(--shadow); }
+  .av { flex:none; width:44px; height:44px; border-radius:50%; background:var(--navy); color:#fff; display:grid; place-items:center; font-weight:700; font-size:16px; }
+  .coach b { font-size:17px; display:block; }
+  .coach small { color:var(--mut); font-size:13px; }
+  .coach .go { margin-left:auto; color:var(--mut); font-size:22px; }
+
+  .done { text-align:center; padding:8px 4px 4px; }
+  .tick-big { width:68px; height:68px; margin:6px auto 10px; border-radius:50%; background:var(--freeb); color:#fff; display:grid; place-items:center; font-size:38px; animation:pop .35s ease; }
+  @keyframes pop { from { transform:scale(.4); opacity:0; } to { transform:none; opacity:1; } }
+  .pill { display:inline-block; padding:3px 11px; border-radius:999px; font-size:12.5px; font-weight:650; }
+  .pill.ok { background:#dcfce7; color:#14532d; } .pill.no { background:#e9edf3; color:#55627a; }
+
+  /* policy modal */
+  .modal { position:fixed; inset:0; z-index:40; background:rgba(11,22,45,.62); display:none; align-items:center; justify-content:center; padding:12px; }
+  .modal.show { display:flex; }
+  .mbox { background:#fff; border-radius:18px; width:100%; max-width:640px; max-height:92vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.35); }
+  .mhead { padding:16px 18px 12px; border-bottom:1px solid var(--line); background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fff; }
+  .mhead small { color:#ffe08a; font-size:11px; letter-spacing:.09em; text-transform:uppercase; font-weight:600; }
+  .mhead h2 { margin:3px 0 0; font-size:19px; }
+  .mbody { padding:6px 18px 14px; overflow:auto; -webkit-overflow-scrolling:touch; font-size:14.5px; }
+  .mbody h4 { margin:18px 0 6px; font-size:15.5px; color:var(--navy); }
+  .mbody ol, .mbody ul { margin:6px 0; padding-left:22px; }
+  .mbody li { margin:5px 0; }
+  .mfoot { padding:12px 18px calc(12px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:#fafbfe; }
+  .fee-tbl { width:100%; border-collapse:collapse; margin:6px 0; font-size:14px; }
+  .fee-tbl td, .fee-tbl th { border:1px solid var(--line); padding:7px 9px; text-align:left; }
+  .fee-tbl th { background:#f3f6fb; }
+
+  footer { text-align:center; font-size:13px; color:var(--mut); padding:6px 14px 34px; }
+  footer a { margin:0 6px; }
+  .ver { font-size:11px; color:#9aa5b8; margin-top:6px; }
+  @media (min-width:700px) { .brand h1 { font-size:24px; } .price b { font-size:21px; } }
+  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="top-in">
+  <div class="badge" aria-hidden="true">1-1</div>
+  <div class="brand"><small>Chennai Super Kings Academy · Qatar</small><h1>1-to-1 Cricket Coaching</h1></div>
+  <button class="linkbtn" id="openPolicy" type="button">Policy</button>
+</div></header>
+
+<main class="wrap">
+  <div id="strip"></div>
+  <div id="stepper"></div>
+  <div id="view"><div class="card"><div class="sk"></div></div></div>
+</main>
+
+<footer>
+  Questions? <a id="wa" href="https://wa.me/97430035802">WhatsApp +974 3003 5802</a> · <a href="tel:+97430035802">Call</a>
+  <div><a href="#" id="openPolicy2">Booking, Payment &amp; Cancellation Policy</a></div>
+  <div class="ver">v2026-12-30</div>
+</footer>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Choose start time and length"></div>
+
+<div class="modal" id="policy" role="dialog" aria-modal="true" aria-labelledby="pt">
+  <div class="mbox">
+    <div class="mhead"><small>Chennai Super Kings Academy · Qatar</small><h2 id="pt">1-to-1 Cricket Coaching: Booking, Payment &amp; Cancellation Policy</h2></div>
+    <div class="mbody" id="pbody">
+      <h4>1. Session Options &amp; Fees</h4>
+      <p>You can choose your coach when booking, subject to availability. Fees are per session:</p>
+      <div id="feetbl"><p class="small">Loading fees…</p></div>
+      <p>The 90-minute and 120-minute options are scheduled before or after group sessions.</p>
+
+      <h4>2. Booking</h4>
+      <ol>
+        <li>All 1-1 sessions must be booked in advance on the SKA Qatar 1-1 Booking Application. Bookings can be made on the application only.</li>
+        <li>Same-day bookings close at 10:00 AM (Qatar time) on the day of training.</li>
+        <li>Your booking is confirmed once you receive a confirmation on the application showing the date, time, coach and duration.</li>
+        <li>If your chosen coach is not available, you may choose another time with that coach or select another coach. We will not change your coach without telling you.</li>
+      </ol>
+
+      <h4>3. Bulk Bookings &amp; Regular Slots</h4>
+      <ol>
+        <li>Discounts are available on bulk bookings.</li>
+        <li>Bulk bookings and regular slots are arranged directly with us and require prepayment.</li>
+        <li>To enquire, contact us on WhatsApp at <a href="https://wa.me/97430035802">+974 3003 5802</a>. If there is no response, call the same number.</li>
+        <li>Prepaid packages are valid for one month from the start date.</li>
+        <li>Prepaid sessions can be rescheduled within the month, subject to availability and provided you let us know beforehand.</li>
+      </ol>
+
+      <h4>4. Cancellation &amp; No-Show</h4>
+      <ol>
+        <li>Cancel before 10:00 AM on the day of the session: no charge.</li>
+        <li>No-show, or informing us after 10:00 AM on the day of the session: a cancellation charge applies. This covers the ground fee we have already committed for your slot. The charge is proportional to the session length:
+          <table class="fee-tbl"><tr><th>Session</th><th>Cancellation charge</th></tr>
+          <tr><td>60 minutes</td><td>70 QAR</td></tr><tr><td>90 minutes</td><td>105 QAR</td></tr><tr><td>120 minutes</td><td>140 QAR</td></tr></table></li>
+        <li>For single bookings, the cancellation charge is added to the fee of your next session.</li>
+        <li>For prepaid packages, the cancellation charge is deducted from your prepaid balance.</li>
+        <li>All cancellations must be informed on WhatsApp at <a href="https://wa.me/97430035802">+974 3003 5802</a>. If there is no response, call the same number. A message to a coach alone does not count as notice.</li>
+      </ol>
+
+      <h4>5. Rescheduling</h4>
+      <p>Rescheduling before 10:00 AM on the day of the session is free of charge, subject to availability. Rescheduling after that time is treated as a late cancellation under Section 4. Rescheduling of prepaid packages follows Section 3.</p>
+
+      <h4>6. Late Arrival</h4>
+      <p>Sessions end at the scheduled time regardless of when you arrive, and the fee is not reduced. If we have not heard from you within 15 minutes of the start time, the slot will be treated as a no-show.</p>
+
+      <h4>7. If We Cancel or Change a Session</h4>
+      <p>If the academy or the coach cancels a session, or the ground is unplayable due to weather, you will not be charged. We will offer a free reschedule or a refund, and we will notify you as early as possible.</p>
+
+      <h4>8. Player Conduct &amp; Safety</h4>
+      <ol>
+        <li>Please arrive 10 minutes early in appropriate kit. Bring your own bat, pads and gloves if you have them.</li>
+        <li>Inform your coach of any injury or health concern before the session.</li>
+        <li>Players under 18 must have a parent or guardian contact on file.</li>
+        <li>The coach may stop a session if safety rules are not followed. The session fee remains payable.</li>
+      </ol>
+
+      <h4>9. Repeated No-Shows</h4>
+      <p>After 2 no-shows within 30 days, further bookings may require prepayment.</p>
+    </div>
+    <div class="mfoot" id="pfoot"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+// ---------- Settings ----------
+const API = "https://script.google.com/macros/s/AKfycbwxMO49h34hxerKCTobXM3jKqjA1fDdnxbv2yk0p5FwH0LmNWdRTC9wh4Tise7dlwIu/exec";
+const PX = 1;                                            // pixels per minute in the day view
+const MANAGE = ((location.search.match(/[?&]manage=([A-Za-z0-9-]+)/) || [])[1]) || '';
+
+// ---------- Backend calls (reads = GET, changes = POST) ----------
+function api(fn, args, write) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 45000);
+  const req = write
+    ? fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }), signal: ctl.signal })
+    : fetch(API + '?fn=' + encodeURIComponent(fn) + '&args=' + encodeURIComponent(JSON.stringify(args)), { signal: ctl.signal });
+  return req.then(r => r.json()).then(j => { if (!j.ok) throw new Error(j.error || 'Something went wrong.'); return j.data; })
+    .catch(e => { throw new Error(e && e.name === 'AbortError' ? 'The booking system took too long to answer. Please try again.' : (e instanceof TypeError ? 'Could not reach the booking system. Please check your connection and try again.' : e.message)); })
+    .finally(() => clearTimeout(t));
+}
+// Start fetching the first screen immediately, before the page has finished drawing.
+const START = api('getStart', [MANAGE], false);
+const dayCache = {};   // location|date -> {t, data}  (kept 5 min; a booking clears it)
+const TTL = 300000, inflight = {};
+const weekEnd = () => { const x = new Date(CFG.today + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + 7); return x.toISOString().slice(0, 10); };
+function getDayCached(loc, date) {
+  const k = loc + '|' + date, hit = dayCache[k];
+  if (!MANAGE && hit && Date.now() - hit.t < TTL) return Promise.resolve(hit.data);
+  // A range preload for this place may already be running: wait for it instead of starting a slower single-day call.
+  if (!MANAGE && inflight[loc] && CFG && date < weekEnd()) return inflight[loc].then(() => dayCache[k] && dayCache[k].data || api('getDay', [loc, date, MANAGE], false).then(d => { dayCache[k] = { t: Date.now(), data: d }; return d; }));
+  return api('getDay', [loc, date, MANAGE], false).then(d => { dayCache[k] = { t: Date.now(), data: d }; return d; });
+}
+// Preload the whole date strip for a place with ONE call, in the background.
+const preloaded = {};
+function preloadRange(loc) {
+  if (MANAGE || preloaded[loc] || !CFG) return;
+  preloaded[loc] = true;
+  const total = (CFG.maxDays || 30) + 1, addDays = (d, n) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+  const grab = (from, n) => api('getRange', [loc, from, n], false).then(r => { const t = Date.now(); Object.keys(r.days || {}).forEach(d => { if (!dayCache[loc + '|' + d] || t - dayCache[loc + '|' + d].t > 30000) dayCache[loc + '|' + d] = { t: t, data: r.days[d] }; }); });
+  // First the next 7 days (quick, so the days people click most are ready soon), then the rest in the background.
+  const p1 = grab(CFG.today, Math.min(7, total));
+  inflight[loc] = p1;
+  p1.then(() => { delete inflight[loc]; if (total > 7) grab(addDays(CFG.today, 7), total - 7).catch(() => {}); })
+    .catch(() => { delete inflight[loc]; preloaded[loc] = false; });
+}
+function clearDayCache() { Object.keys(dayCache).forEach(k => delete dayCache[k]); Object.keys(preloaded).forEach(k => delete preloaded[k]); }
+
+// ---------- Helpers ----------
+let CFG = null;
+const S = { mode: 'book', location: null, date: null, day: null, booking: null, pick: null, err: '', form: null, agree: false };
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const two = n => String(n).padStart(2, '0');
+const hh = h => ((h % 12) || 12) + (h % 24 >= 12 ? ' PM' : ' AM');
+const clock = m => { const h = Math.floor(m / 60) % 24, mi = m % 60; return ((h % 12) || 12) + (mi ? ':' + two(mi) : '') + (h >= 12 ? ' PM' : ' AM'); };
+const span = (s, e) => { const a = clock(s), b = clock(e); return a.slice(-2) === b.slice(-2) ? a.slice(0, -3) + '–' + b : a + ' – ' + b; };
+const dur = d => d === 60 ? '1 hour' : d % 60 === 0 ? (d / 60) + ' hours' : d === 90 ? '1½ hours' : d % 30 === 0 ? (d / 60) + ' hours' : d + ' min';
+const priceOf = (loc, m) => CFG && CFG.prices && CFG.prices[loc] && CFG.prices[loc][m] || null;
+const money = m => { const p = priceOf(S.location, m); return p && p.fee != null ? p.fee + ' QAR' : ''; };
+function renderStrip() {
+  $('strip').innerHTML = '<div class="prices">' + (CFG.durations || [60, 90, 120]).map(m => '<div class="price"><b>' + (money(m) || '–') + '</b><span>' + dur(m) + '</span></div>').join('') + '</div>' +
+    '<div class="notice">Free cancellation or rescheduling before <b>' + cutoffText() + '</b> on the day of your session. Same-day bookings close at ' + cutoffText() + ' (Qatar time).</div>';
+}
+// Fee table inside the policy: one table when every place charges the same, otherwise one per location.
+function renderFeeTable() {
+  const el = $('feetbl'); if (!el || !CFG || !CFG.prices) return;
+  const locs = Object.keys(CFG.prices), ds = CFG.durations || [60, 90, 120];
+  const rows = l => ds.map(m => { const p = CFG.prices[l][m]; return '<tr><td>' + dur(m).replace('1 hour', '60 minutes').replace('1½ hours', '90 minutes').replace('2 hours', '120 minutes') + '</td><td>' + (p && p.fee != null ? p.fee + ' QAR' : '–') + '</td><td>' + (p ? p.late : '–') + ' QAR</td></tr>'; }).join('');
+  const sig = l => JSON.stringify(CFG.prices[l]);
+  const same = locs.every(l => sig(l) === sig(locs[0]));
+  const tbl = (title, l) => (title ? '<p><b>' + esc(title) + '</b></p>' : '') + '<table class="fee-tbl"><tr><th>Session</th><th>Fee</th><th>Late cancel / no-show</th></tr>' + rows(l) + '</table>';
+  el.innerHTML = same ? tbl('', locs[0]) : locs.map(l => tbl(l, l)).join('');
+}
+function addDays(s, n) { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function niceDate(s) { return new Date(s + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); }
+const initials = n => String(n).trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+function qatarNowMin() { try { const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Qatar', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()).split(':'); return +p[0] * 60 + +p[1]; } catch (e) { return 0; } }
+function cutoffText() { const h = CFG ? CFG.cutoffHour : 10; return ((h % 12) || 12) + ':00 ' + (h >= 12 ? 'PM' : 'AM'); }
+function render(html) { $('view').innerHTML = html; window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function stepper(n) {
+  const names = ['Time', 'Coach', 'Details'];
+  $('stepper').innerHTML = n ? '<div class="stepper" aria-label="Progress">' + names.map((t, i) =>
+    '<div class="stp ' + (i + 1 < n ? 'done' : i + 1 === n ? 'on' : '') + '"><div class="dot">' + (i + 1 < n ? '✓' : i + 1) + '</div>' + t + '</div>' + (i < 2 ? '<div class="bar"></div>' : '')).join('') + '</div>' : '';
+}
+function takeErr() { const m = S.err; S.err = ''; return m ? '<div class="alert" role="alert">' + esc(m) + '</div>' : ''; }
+function showErr(m) { const e = $('err'); const h = '<div class="alert" role="alert">' + esc(m) + '</div>'; if (e) e.innerHTML = h; else render('<div class="card">' + h + '<button class="btn primary" onclick="location.reload()">Try again</button></div>'); }
+function summaryHtml() {
+  const p = S.pick, m = p.end - p.start;
+  return '<div class="sum"><div><span>Where</span><b>' + esc(S.location) + ' · ' + esc(p.net) + '</b></div><div><span>Date</span><b>' + esc(niceDate(S.date)) + '</b></div>' +
+    '<div><span>Time</span><b>' + span(p.start, p.end) + ' (' + dur(m) + ')</b></div>' +
+    (p.coach ? '<div><span>Coach</span><b>' + esc(p.coach) + '</b></div>' : '') +
+    (money(m) ? '<div><span>Session fee</span><b>' + money(m) + '</b></div>' : '') + '</div>';
+}
+
+// ---------- Policy modal ----------
+let policyGate = false;
+function openPolicy(gate) {
+  policyGate = !!gate;
+  $('pfoot').innerHTML = gate
+    ? '<button class="btn yellow" style="width:100%" id="pagree" type="button">I have read the policy · Continue to booking</button>'
+    : '<button class="btn primary" style="width:100%" id="pclose" type="button">Close</button>';
+  $('policy').classList.add('show'); document.body.classList.add('lock'); $('pbody').scrollTop = 0;
+  const b = $(gate ? 'pagree' : 'pclose'); b.onclick = closePolicy; b.focus();
+}
+function closePolicy() {
+  $('policy').classList.remove('show'); document.body.classList.remove('lock');
+  if (policyGate) { try { sessionStorage.setItem('policySeen', '1'); } catch (e) {} }
+  policyGate = false;
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('policy').classList.contains('show') && !policyGate) closePolicy(); closeSheet(); } });
+$('openPolicy').onclick = () => openPolicy(false);
+$('openPolicy2').onclick = e => { e.preventDefault(); openPolicy(false); };
+let seen = false; try { seen = sessionStorage.getItem('policySeen') === '1'; } catch (e) {}
+if (!MANAGE && !seen) openPolicy(true);
+
+// ---------- Boot ----------
+START.then(r => {
+  CFG = r.cfg; S.date = CFG.today;
+  document.title = 'Book a 1-to-1 Cricket Session | ' + (CFG.business || 'Chennai Super Kings Academy');
+  if (CFG.whatsapp) { /* number is fixed in the footer and policy */ }
+  S.location = CFG.locations.length ? CFG.locations[0].name : null;
+  renderStrip(); renderFeeTable();
+  if (MANAGE) {
+    if (r.bookingError) return render('<div class="card"><div class="alert">' + esc(r.bookingError) + '</div><p class="small">Please contact us on WhatsApp ' + esc(CFG.whatsapp || '') + '.</p></div>');
+    S.booking = r.booking; $('strip').innerHTML = ''; return renderManage();
+  }
+  if (!S.location) return render('<div class="card"><div class="alert">No locations are set up yet.</div></div>');
+  if (r.day0 && r.day0.location === S.location && r.day0.date === S.date) { dayCache[S.location + '|' + S.date] = { t: Date.now(), data: r.day0.day }; S.day = r.day0.day; }
+  renderPicker();
+  preloadRange(S.location);
+}).catch(e => render('<div class="card"><div class="alert" role="alert">' + esc(e.message) + '</div><button class="btn primary" onclick="location.reload()">Try again</button></div>'));
+
+// ---------- Step 1: place, date, then tap an open (green) block ----------
+function renderPicker() {
+  const resched = S.mode === 'resched';
+  stepper(1); closeSheet();
+  const locs = CFG.locations;
+  const days = []; for (let i = 0; i <= CFG.maxDays; i++) days.push(addDays(CFG.today, i));
+  const dow = s => new Date(s + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' });
+  render('<div class="card"><h2>' + (resched ? 'Pick a new time' : 'Choose a time') + '</h2>' +
+    (resched ? '<div class="warnbox" style="background:#eef4ff;border-color:#b8cdf5;color:#1c3d7a">Rescheduling <b>' + esc(S.booking.location) + ' · ' + esc(S.booking.net) + ', ' + esc(S.booking.when) + '</b>. Your coach will be kept if free.</div>' : '') +
+    (locs.length > 1 ? '<span class="lbl" style="margin-top:4px">Location</span><div class="tabs" id="locs">' + locs.map(l => '<button type="button" class="tab" aria-pressed="' + (l.name === S.location) + '" data-l="' + esc(l.name) + '">' + esc(l.name) + '</button>').join('') + '</div>'
+      : '<div class="small">' + esc(S.location) + '</div>') +
+    '<span class="lbl">Date</span><div class="dates" id="dates">' + days.map(d => '<button type="button" class="dt' + (d === CFG.today ? ' today' : '') + '" aria-pressed="' + (d === S.date) + '" data-d="' + d + '"><span>' + dow(d) + '</span><b>' + Number(d.slice(8)) + '</b></button>').join('') + '</div>' +
+    '<div id="err">' + takeErr() + '</div><div id="grid"></div>' +
+    '<div class="legend"><span><i style="background:var(--free);border-color:var(--freeb)"></i>Open, tap to choose</span><span><i style="background:var(--busy);border-color:var(--busyb)"></i>Booked</span><span><i style="background:#fff;border:1.5px dashed var(--busyb)"></i>Not bookable</span></div></div>' +
+    (resched ? '<button class="btn" id="back" style="width:100%">Keep my current booking</button>' : ''));
+  document.querySelectorAll('#locs .tab').forEach(b => b.onclick = () => { S.location = b.dataset.l; renderStrip(); preloadRange(S.location); document.querySelectorAll('#locs .tab').forEach(x => x.setAttribute('aria-pressed', x === b)); loadDay(); });
+  document.querySelectorAll('#dates .dt').forEach(b => b.onclick = () => { S.date = b.dataset.d; document.querySelectorAll('#dates .dt').forEach(x => x.setAttribute('aria-pressed', x === b)); loadDay(); });
+  const sel = document.querySelector('#dates .dt[aria-pressed="true"]'); if (sel && sel.scrollIntoView) sel.scrollIntoView({ block: 'nearest', inline: 'center' });
+  if (resched) $('back').onclick = renderManage;
+  loadDay();
+}
+
+function loadDay() {
+  const loc = S.location, date = S.date;
+  closeSheet();
+  const hit = dayCache[loc + '|' + date];
+  if (S.day && hit && S.day === hit.data) { renderDay(); return; }
+  $('grid').innerHTML = '<div class="sk"></div>';
+  getDayCached(loc, date).then(d => { if (loc !== S.location || date !== S.date) return; S.day = d; renderDay(); })
+    .catch(e => { if ($('grid')) $('grid').innerHTML = '<div class="alert" role="alert">' + esc(e.message) + '</div><button class="btn" id="retry">Try again</button>'; if ($('retry')) $('retry').onclick = loadDay; });
+}
+
+function renderDay() {
+  const d = S.day; S.day = null;   // S.day only marks "already shown" for the first screen
+  let lo = 1440, hi = 0;
+  d.nets.forEach(n => n.blocks.forEach(b => { lo = Math.min(lo, b.s); hi = Math.max(hi, b.e); }));
+  const closedToday = S.date === CFG.today && qatarNowMin() >= CFG.cutoffHour * 60;
+  const note = closedToday ? '<div class="warnbox">Same-day bookings closed at ' + cutoffText() + '. Please pick another date.</div>' : '';
+  if (hi <= lo) { $('grid').innerHTML = note + '<div class="empty"><b>No sessions on this day</b>Please try another date.</div>'; return; }
+  const top = Math.floor(lo / 60) * 60, bot = Math.ceil(hi / 60) * 60, H = (bot - top) * PX;
+  let ticks = ''; for (let m = top; m <= bot; m += 60) ticks += '<div class="tick" style="top:' + ((m - top) * PX) + 'px">' + hh(Math.floor(m / 60) % 24) + '</div>';
+  let h = note + '<div class="cal"><div class="axis" style="height:' + H + 'px">' + ticks + '</div>';
+  d.nets.forEach((n, ni) => {
+    h += '<div class="col"><div class="colh">' + esc(n.net) + '</div><div class="lane" style="height:' + H + 'px;background-size:100% ' + (60 * PX) + 'px">';
+    n.blocks.forEach((b, bi) => {
+      const tall = b.e - b.s >= 40;
+      const label = b.kind === 'free' ? '<b>' + span(b.s, b.e) + '</b>Open' : b.kind === 'busy' ? 'Booked' : b.kind === 'nocoach' ? 'No coach free' : '';
+      const tag = b.kind === 'free' ? 'button' : 'div';
+      h += '<' + tag + ' class="blk ' + b.kind + '"' + (b.kind === 'free' ? ' type="button" aria-label="Open ' + span(b.s, b.e) + ' on ' + esc(n.net) + '" data-n="' + ni + '" data-b="' + bi + '"' : '') +
+        ' style="top:' + ((b.s - top) * PX) + 'px;height:' + ((b.e - b.s) * PX - 2) + 'px">' + (tall || b.kind === 'free' && b.e - b.s >= 25 ? label : '') + '</' + tag + '>';
+    });
+    h += '</div></div>';
+  });
+  $('grid').innerHTML = h + '</div>';
+  document.querySelectorAll('button.blk.free').forEach(el => el.onclick = ev => {
+    const n = d.nets[Number(el.dataset.n)], b = n.blocks[Number(el.dataset.b)];
+    openSheet(n, b, b.s + Math.max(0, (ev.clientY - el.getBoundingClientRect().top) / PX));
+  });
+}
+
+// ---------- Bottom sheet: start time + length ----------
+function closeSheet() { $('sheet').classList.remove('show'); $('backdrop').classList.remove('show'); if (!$('policy').classList.contains('show')) document.body.classList.remove('lock'); }
+$('backdrop').onclick = closeSheet;
+function openSheet(n, b, clicked) {
+  // Day data can be a few minutes old: drop start times that are already past or inside the minimum-notice window.
+  const earliest = Date.now() + ((CFG && CFG.minNoticeH) || 0) * 3600000, dayMs = Date.parse(S.date + 'T00:00:00+03:00');
+  const starts = n.options.filter(o => o.start >= b.s && o.start < b.e && dayMs + o.start * 60000 >= earliest);
+  if (!starts.length) { const g = $('grid'); if (g && !g.querySelector('.stale')) g.insertAdjacentHTML('afterbegin', '<div class="warnbox stale">That time is no longer available. Please pick another.</div>'); return; }
+  let cur = starts[0]; starts.forEach(o => { if (o.start <= clicked) cur = o; });
+  const st = { start: cur.start, len: null };
+  const draw = () => {
+    const o = starts.find(x => x.start === st.start);
+    if (o.lens.indexOf(st.len) < 0) st.len = o.lens[0];
+    $('sheet').innerHTML = '<div class="grab"></div><h2 style="margin-bottom:2px">' + esc(n.net) + '</h2><div class="small">Open ' + span(b.s, b.e) + ' · ' + esc(niceDate(S.date)) + '</div>' +
+      '<span class="lbl">Start time</span><div class="chips">' + starts.map(x => '<button type="button" class="chip" aria-pressed="' + (x.start === st.start) + '" data-s="' + x.start + '">' + clock(x.start) + '</button>').join('') + '</div>' +
+      '<span class="lbl">Length</span><div class="chips">' + o.lens.map(l => '<button type="button" class="chip" aria-pressed="' + (l === st.len) + '" data-l="' + l + '">' + dur(l) + '<small>' + (money(l) || 'until ' + clock(o.start + l)) + '</small></button>').join('') + '</div>' +
+      '<div class="total"><span>' + clock(st.start) + ' – ' + clock(st.start + st.len) + '</span><b>' + (money(st.len) || '') + '</b></div>' +
+      '<div class="row"><button class="btn" id="sc" type="button">Cancel</button><button class="btn primary" id="sg" type="button">Choose coach ›</button></div>';
+    $('sheet').querySelectorAll('[data-s]').forEach(x => x.onclick = () => { st.start = Number(x.dataset.s); draw(); });
+    $('sheet').querySelectorAll('[data-l]').forEach(x => x.onclick = () => { st.len = Number(x.dataset.l); draw(); });
+    $('sc').onclick = closeSheet;
+    $('sg').onclick = () => { S.pick = { net: n.net, start: st.start, end: st.start + st.len, coach: null }; closeSheet(); renderCoach(); };
+  };
+  draw();
+  $('backdrop').classList.add('show'); $('sheet').classList.add('show'); document.body.classList.add('lock');
+}
+
+// ---------- Step 2: choose a coach (only coaches free for the whole session are listed) ----------
+// Coaches free for the whole session. New bookings use the day data we already have (no extra wait); rescheduling asks the server.
+function coachNames(p) {
+  const ask = () => api('getCoaches', [S.location, S.date, p.start, p.end, MANAGE], false);
+  if (MANAGE || S.mode === 'resched') return ask();
+  return getDayCached(S.location, S.date).then(d => d && d.coaches ? d.coaches.filter(c => c.free.some(r => r[0] <= p.start && r[1] >= p.end)).map(c => c.name) : ask()).catch(ask);
+}
+function renderCoach() {
+  stepper(2);
+  render('<div class="card"><h2>Choose your coach</h2>' + summaryHtml() + '<div id="err">' + takeErr() + '</div><div id="coaches"><div class="sk" style="height:120px"></div></div>' +
+    '<div class="row"><button class="btn" id="back" type="button">‹ Back</button></div></div>');
+  $('back').onclick = renderPicker;
+  const p = S.pick;
+  coachNames(p).then(names => {
+    const cur = S.mode === 'resched' && S.booking ? S.booking.coach : '';
+    const keep = names.indexOf(cur) >= 0 ? cur : null;
+    $('coaches').innerHTML = names.length ? '<span class="lbl" style="margin-top:6px">Coaches available for your slot</span>' + names.map(n =>
+      '<button type="button" class="coach" data-c="' + esc(n) + '"><span class="av">' + esc(initials(n)) + '</span><span><b>' + esc(n) + '</b><small>' + (n === keep ? 'Your current coach' : 'Available') + '</small></span><span class="go">›</span></button>').join('')
+      : '<div class="notice" style="margin:6px 0">No coach is free for this time. Please go back and pick another time.</div>';
+    const next = () => { S.mode === 'resched' ? renderConfirm() : renderDetails(); };
+    document.querySelectorAll('button.coach').forEach(b => b.onclick = () => { p.coach = b.dataset.c; next(); });
+  }).catch(e => { $('coaches').innerHTML = '<div class="alert">' + esc(e.message) + '</div>'; });
+}
+
+// ---------- Step 3 (new booking): details, all mandatory ----------
+function renderDetails() {
+  stepper(3);
+  const keep = S.form || {};
+  const f = (id, label, type, extra, val) => '<div class="field"><label class="lbl" for="' + id + '">' + label + ' <span style="color:#b91c1c">*</span></label><input id="' + id + '" type="' + type + '" ' + extra + ' value="' + esc(val || '') + '"><div class="ferr" id="e_' + id + '"></div></div>';
+  render('<div class="card"><h2>Your details</h2>' + summaryHtml() +
+    '<form id="f" novalidate>' +
+    f('nm', "Student's name", 'text', 'maxlength="80" autocomplete="off"', keep.name) +
+    f('ag', "Student's age", 'number', 'min="1" max="99" inputmode="numeric"', keep.age) +
+    f('em', 'Contact email', 'email', 'autocomplete="email" inputmode="email"', keep.email) +
+    f('ph', 'Contact phone (WhatsApp preferred)', 'tel', 'autocomplete="tel" inputmode="tel"', keep.phone) +
+    '<div class="field"><label class="lbl" for="bl">Type of ball <span class="small">(optional)</span></label><input id="bl" type="text" maxlength="40" placeholder="e.g. leather, tennis, soft ball" autocomplete="off" value="' + esc(keep.ball || '') + '"></div>' +
+    '<label class="check"><input type="checkbox" id="rc"' + (S.recurring ? ' checked' : '') + '><span><b>Repeat weekly for 4 weeks</b></span></label>' +
+    '<div class="notice" id="rcn" style="margin:8px 0 0;display:' + (S.recurring ? 'block' : 'none') + '">Same day, time, net and coach for 4 weeks (4 sessions). Each week is a separate session at the normal fee. If a week is not available, we tell you before booking. You can cancel one session or the whole series later.</div>' +
+    '<label class="check"><input type="checkbox" id="ag2"' + (S.agree ? ' checked' : '') + '><span>I have read and agree to the <a href="#" id="pl">Booking, Payment &amp; Cancellation Policy</a>. I understand a cancellation charge applies after ' + cutoffText() + ' on the day or for a no-show.</span></label><div class="ferr" id="e_ag2"></div>' +
+    '<div id="err"></div><div class="row"><button type="button" class="btn" id="back">‹ Back</button><button type="submit" class="btn primary" id="go">Confirm booking</button></div></form></div>');
+  const read = () => ({ name: $('nm').value.trim(), age: $('ag').value.trim(), email: $('em').value.trim(), phone: $('ph').value.trim(), ball: $('bl').value.trim() });
+  $('rc').onchange = () => { S.recurring = $('rc').checked; $('rcn').style.display = S.recurring ? 'block' : 'none'; };
+  $('pl').onclick = e => { e.preventDefault(); S.form = read(); S.agree = $('ag2').checked; openPolicy(false); };
+  $('back').onclick = () => { S.form = read(); S.agree = $('ag2').checked; renderCoach(); };
+  const bad = (id, msg) => { $(id).classList && $(id).classList.add('bad'); $('e_' + id).textContent = msg; return 1; };
+  ['nm', 'ag', 'em', 'ph'].forEach(id => $(id).oninput = () => { $(id).classList.remove('bad'); $('e_' + id).textContent = ''; });
+  $('f').onsubmit = ev => {
+    ev.preventDefault();
+    const v = read(); S.form = v; S.agree = $('ag2').checked;
+    ['nm', 'ag', 'em', 'ph'].forEach(id => { $(id).classList.remove('bad'); $('e_' + id).textContent = ''; }); $('e_ag2').textContent = '';
+    let n = 0;
+    if (!v.name) n += bad('nm', "Please enter the student's name.");
+    if (!/^\d{1,2}$/.test(v.age) || Number(v.age) < 1) n += bad('ag', 'Enter the age as a whole number (1–99).');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) n += bad('em', 'Please enter a valid email address.');
+    if (!/^[0-9+\-\s()]{7,30}$/.test(v.phone) || v.phone.replace(/\D/g, '').length < 7) n += bad('ph', 'Please enter a valid phone number.');
+    if (!S.agree) { $('e_ag2').textContent = 'Please tick to confirm you agree to the policy.'; n++; }
+    if (n) { const first = document.querySelector('.bad') || $('ag2'); first.focus(); return; }
+    $('go').disabled = true; $('go').textContent = 'Booking…';
+    const p = S.pick, rec = S.recurring = $('rc').checked;
+    const body = { location: S.location, net: p.net, date: S.date, start: p.start, end: p.end, coach: p.coach, name: v.name, age: v.age, email: v.email, phone: v.phone, ball: v.ball, recurring: rec };
+    const book = () => api('bookSlot', [body], true).then(r => { S.form = null; S.recurring = false; clearDayCache(); renderDone('booked', r); }, m => slotError(m.message));
+    if (!rec) return book();
+    $('go').textContent = 'Checking all 4 weeks…';
+    api('checkSeries', [body], false).then(c => {
+      const bad = c.weeks.filter(w => !w.ok);
+      if (!bad.length) return book();
+      if (!c.weeks[0].ok) return slotError('Sorry, that time is no longer available. Please pick another.');
+      const sheet = $('sheet');
+      sheet.innerHTML = '<div class="grab"></div><h2>Some weeks are not available</h2><p class="small">Not available (same net, time and coach):</p><p><b>' + bad.map(w => esc(w.label)).join('<br>') + '</b></p>' +
+        '<p>We can book the other ' + (c.weeks.length - bad.length) + ' session(s).</p><div class="row"><button class="btn" id="rno" type="button">Go back</button><button class="btn primary" id="ryes" type="button">Book available weeks</button></div>';
+      $('backdrop').classList.add('show'); sheet.classList.add('show'); document.body.classList.add('lock');
+      const reset = () => { $('go').disabled = false; $('go').textContent = 'Confirm booking'; };
+      $('rno').onclick = () => { closeSheet(); reset(); };
+      $('ryes').onclick = () => { closeSheet(); $('go').textContent = 'Booking…'; book(); };
+    }, m => { showErr(m.message); $('go').disabled = false; $('go').textContent = 'Confirm booking'; });
+  };
+}
+
+// ---------- Reschedule: confirm ----------
+function renderConfirm() {
+  stepper(3);
+  render('<div class="card"><h2>Confirm new time</h2>' + summaryHtml() +
+    (S.booking && S.booking.late ? '<div class="warnbox"><b>Late change.</b> It is past ' + cutoffText() + ' on the day of your session, so this is treated as a late cancellation: <b>' + S.booking.lateFee + ' QAR</b> applies as per the policy.</div>' : '') +
+    '<div id="err"></div><div class="row"><button class="btn" id="back" type="button">‹ Back</button><button class="btn primary" id="go" type="button">Confirm reschedule</button></div></div>');
+  $('back').onclick = renderCoach;
+  $('go').onclick = () => {
+    $('go').disabled = true; $('go').textContent = 'Please wait…';
+    const p = S.pick;
+    api('rescheduleBooking', [MANAGE, { location: S.location, net: p.net, date: S.date, start: p.start, end: p.end, coach: p.coach }], true)
+      .then(r => { clearDayCache(); renderDone('rescheduled', r); }, m => slotError(m.message));
+  };
+}
+
+// A time or coach can be taken by someone else between selecting and confirming: send them back with a clear message.
+function slotError(m) {
+  if (/coach was just booked/i.test(m)) { S.err = m; renderCoach(); }
+  else if (/no longer available|unknown|invalid/i.test(m)) { S.err = m; clearDayCache(); renderPicker(); }
+  else { showErr(m); const g = $('go'); if (g) { g.disabled = false; g.textContent = S.mode === 'resched' ? 'Confirm reschedule' : 'Confirm booking'; } }
+}
+
+function renderDone(kind, r) {
+  stepper(0); $('strip').innerHTML = '';
+  const m = r.minutes || (S.pick ? S.pick.end - S.pick.start : 0);
+  render('<div class="card done"><div class="tick-big" aria-hidden="true">✓</div><h2>' + (kind === 'booked' ? 'You\'re booked!' : 'Session rescheduled') + '</h2>' +
+    '<div class="sum" style="text-align:left;margin-top:12px"><div><span>Where</span><b>' + esc(r.where) + '</b></div><div><span>When</span><b>' + (r.sessions && r.sessions.length > 1 ? r.sessions.map(esc).join('<br>') : esc(r.when)) + '</b></div><div><span>Coach</span><b>' + esc(r.coach) + '</b></div>' +
+    (r.fee != null ? '<div><span>Session fee</span><b>' + r.fee + ' QAR' + (r.sessions && r.sessions.length > 1 ? ' per session' : '') + '</b></div>' : '') + '</div>' +
+    (r.skipped && r.skipped.length ? '<div class="warnbox" style="text-align:left">Not booked (not available): ' + r.skipped.map(esc).join('; ') + '</div>' : '') +
+    (r.late ? '<div class="warnbox" style="text-align:left">This was a late change, so a charge of <b>' + r.lateFee + ' QAR</b> applies as per the policy.</div>' : '') +
+    '<p class="small">A confirmation email' + (kind === 'booked' ? ' and calendar invite have' : ' has') + ' been sent. Please arrive 10 minutes early in appropriate kit.</p>' +
+    (r.manageUrl ? '<p class="small">Need to change it? Free before ' + cutoffText() + ' on the day. <a href="' + esc(r.manageUrl) + '">Cancel or reschedule</a></p>' : '') +
+    '<button class="btn primary" style="width:100%" onclick="location.href=location.pathname">' + (kind === 'booked' ? 'Book another session' : 'Done') + '</button></div>');
+}
+
+// ---------- Manage (cancel / reschedule from the email link) ----------
+function renderManage() {
+  stepper(0); S.mode = 'manage';
+  const b = S.booking, active = b.status === 'Booked';
+  render('<div class="card"><h2>Your booking</h2><div class="sum"><div><span>Where</span><b>' + esc(b.location) + ' · ' + esc(b.net) + '</b></div><div><span>When</span><b>' + esc(b.when) + '</b></div>' +
+    '<div><span>Student</span><b>' + esc(b.name) + '</b></div>' + (b.seq ? '<div><span>Recurring</span><b>Session ' + esc(b.seq) + '</b></div>' : '') + '<div><span>Coach</span><b>' + esc(b.coach) + '</b></div>' + (b.fee != null ? '<div><span>Fee</span><b>' + b.fee + ' QAR</b></div>' : '') +
+    '<div><span>Status</span><b><span class="pill ' + (active ? 'ok' : 'no') + '">' + esc(b.status) + '</span></b></div></div>' +
+    (active && b.canChange ? (b.late ? '<div class="warnbox"><b>Late change.</b> It is past ' + cutoffText() + ' on the day of the session. Cancelling or rescheduling now is a late cancellation: <b>' + b.lateFee + ' QAR</b> applies as per the policy.</div>'
+      : '<div class="notice" style="margin:10px 0 0">Free to cancel or reschedule until ' + cutoffText() + ' on the day of the session.</div>') : '') +
+    '<div id="err"></div>' +
+    (b.canChange ? '<div class="row"><button class="btn" id="rs" type="button">Reschedule</button><button class="btn danger" id="cn" type="button">Cancel…</button></div>'
+      : '<p class="small">' + (active ? 'This session can no longer be changed online. Please contact us on WhatsApp ' + esc(CFG.whatsapp || '') + '.' : '') + '</p>') + '</div>');
+  if (b.canChange) {
+    $('rs').onclick = () => { S.mode = 'resched'; S.location = b.location; S.date = CFG.today; S.day = null; renderPicker(); };
+    $('cn').onclick = () => confirmCancel(b);
+  }
+}
+function confirmCancel(b) {
+  const sheet = $('sheet');
+  sheet.innerHTML = '<div class="grab"></div><h2>Cancel this session?</h2><p class="small">' + esc(b.location) + ' · ' + esc(b.net) + '<br>' + esc(b.when) + '</p>' +
+    (b.late ? '<div class="warnbox"><b>Late cancellation.</b> A charge of <b>' + b.lateFee + ' QAR</b> applies as per the policy.</div>' : '<p>No charge applies.</p>') +
+    (b.seriesCount > 1 ? '<label class="check"><input type="radio" name="sc" value="one" checked><span>This session only</span></label><label class="check" style="margin-top:8px"><input type="radio" name="sc" value="series"><span>All remaining sessions in this series (' + b.seriesCount + ')</span></label>' : '') +
+    '<div id="cerr"></div><div class="row"><button class="btn" id="no" type="button">Keep booking</button><button class="btn danger" id="yes" type="button">Yes, cancel</button></div>';
+  $('backdrop').classList.add('show'); sheet.classList.add('show'); document.body.classList.add('lock');
+  $('no').onclick = closeSheet;
+  $('yes').onclick = () => {
+    $('yes').disabled = true; $('yes').textContent = 'Cancelling…';
+    const sc = document.querySelector('input[name=sc]:checked'); api('cancelBooking', [MANAGE, sc ? sc.value : 'one'], true).then(r => {
+      closeSheet(); stepper(0);
+      render('<div class="card done"><div class="tick-big" style="background:#64748b" aria-hidden="true">✓</div><h2>' + (r.count > 1 ? r.count + ' sessions cancelled' : 'Session cancelled') + '</h2>' +
+        (r.late ? '<div class="warnbox" style="text-align:left">A late cancellation charge of <b>' + r.lateFee + ' QAR</b> applies as per the policy.</div>' : '<p>No charge applies.</p>') +
+        '<p class="small">A confirmation email has been sent.</p><button class="btn primary" style="width:100%" onclick="location.href=location.pathname">Book a new session</button></div>');
+    }, e => { $('yes').disabled = false; $('yes').textContent = 'Yes, cancel'; $('cerr').innerHTML = '<div class="alert">' + esc(e.message) + '</div>'; });
+  };
+}
+</script>
+<noscript><div style="padding:20px;text-align:center">Please enable JavaScript to book a session, or WhatsApp +974 3003 5802.</div></noscript>
+</body>
+</html>
